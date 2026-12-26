@@ -1,0 +1,5 @@
+customer_id,order_date,quantity,unit_price,active,source
+0001,2026-12-01,2,19.50,true,web
+0002,2026-12-02,1,25.00,false,web
+0002,2026-12-03,4,unknown,true,store
+0004,2026-12-04,3,,true,store

@@ -1,0 +1,5 @@
+customer_id,order_date,unit_price,quantity,region,active
+0001,2026-12-01,19.50,2,EU,true
+0002,2026-12-02,25.00,1,EU,false
+0003,2026-12-03,8.75,4,US,true
+0004,2026-12-04,12.00,3,EU,true

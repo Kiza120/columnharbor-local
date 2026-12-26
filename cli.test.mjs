@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+const cwd=new URL('.',import.meta.url);
+const cli=(...args)=>spawnSync(process.execPath,['cli.mjs',...args],{cwd,encoding:'utf8'});
+test('CLI demo fails gate while identical passes',()=>{let r=cli('compare','baseline.csv','candidate.csv','--key=customer_id');assert.equal(r.status,2);assert.equal(JSON.parse(r.stdout).breaking,3);r=cli('compare','baseline.csv','baseline.csv','--key=customer_id');assert.equal(r.status,0);assert.equal(JSON.parse(r.stdout).status,'pass');});
+test('CLI frozen contract reproduces direct check; malformed input exit 1',()=>{let d=mkdtempSync(join(tmpdir(),'harbor-'));try{let c=cli('contract','baseline.csv','--key=customer_id');assert.equal(c.status,0);let path=join(d,'contract.json');writeFileSync(path,c.stdout);let a=cli('check',path,'candidate.csv'),b=cli('compare','baseline.csv','candidate.csv','--key=customer_id');assert.equal(a.status,2);assert.deepEqual(JSON.parse(a.stdout),JSON.parse(b.stdout));writeFileSync(path,'garbage');assert.equal(cli('check',path,'candidate.csv').status,1);assert.equal(cli('compare','baseline.csv','baseline.csv','--null-pp=101').status,1);}finally{rmSync(d,{recursive:true,force:true});}});

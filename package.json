@@ -1,0 +1,1 @@
+{"name":"columnharbor-local","version":"0.1.0","private":true,"type":"module","description":"Local-first CSV batch contract and drift review","engines":{"node":">=20"},"scripts":{"test":"node --test core.test.mjs cli.test.mjs","build":"node build.mjs","demo":"node cli.mjs compare baseline.csv candidate.csv --key=customer_id"}}
